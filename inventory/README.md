@@ -35,6 +35,8 @@ It runs in **demo mode** (data saved in your browser only) until you connect a f
 
 4. Deploy. **The first person to create an account becomes Admin.** Do that yourself straight away.
 
+   **Staying awake:** Supabase's free plan pauses a project after about a week with no activity. The `keep-alive` scheduled function (`netlify/functions/keep-alive.js`) sends one tiny query each day to keep it awake. To check it's running, open Netlify → **Logs → Functions → keep-alive**. If the project still gets paused, click **Restore project** in Supabase, then run `notify pgrst, 'reload schema';` in the SQL Editor so the API sees the tables again.
+
 ### 3. Bring your team in
 - Share the link. When people sign up (name, email, mobile, password), they wait as **Pending** until you open **Team & roles** and pick a role for them.
 - To skip the wait, use **Pre-approve someone** with their email or mobile. They get that role the moment they sign up.
